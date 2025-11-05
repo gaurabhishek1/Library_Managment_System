@@ -1,0 +1,197 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Golden Government Theme Colors */
+    --cream-50: 48 100% 98.8%;
+    --cream-100: 48 100% 97.1%;
+    --cream-200: 48 100% 91.6%;
+    --gold-100: 54 96.7% 88.0%;
+    --gold-200: 54 98.6% 76.5%;
+    --gold-300: 54 96.7% 63.5%;
+    --gold-400: 51 95.8% 53.1%;
+    --gold-500: 43 70.4% 52.2%;
+    --gold-600: 43 96.4% 40.4%;
+    --gold-700: 43 91.8% 33.1%;
+    --saffron-500: 24 100% 60.0%;
+    --saffron-600: 30 100% 50.0%;
+    --indian-green-500: 115 91.5% 28.2%;
+    --indian-green-600: 115 91.8% 23.3%;
+    --indian-blue-500: 240 100% 25.1%;
+    --indian-blue-600: 240 100% 20.0%;
+
+    /* Base theme colors mapped to Golden Government palette */
+    --background: 48 100% 98.8%;
+    --foreground: 43 91.8% 20.0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 43 91.8% 20.0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 43 91.8% 20.0%;
+
+    --primary: 43 70.4% 52.2%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 43 96.4% 40.4%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 48 100% 91.6%;
+    --muted-foreground: 43 50% 45%;
+
+    --accent: 24 100% 60.0%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 48 100% 85%;
+    --input: 48 100% 85%;
+    --ring: 43 70.4% 52.2%;
+
+    --radius: 0.75rem;
+
+    /* Custom gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-500)), hsl(var(--gold-600)));
+    --gradient-cream: linear-gradient(180deg, hsl(var(--cream-50)), hsl(var(--cream-100)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--gold-400)) 0%, hsl(var(--saffron-500)) 50%, hsl(var(--gold-600)) 100%);
+    --gradient-status: linear-gradient(135deg, hsl(var(--indian-green-500)), hsl(var(--indian-green-600)));
+    
+    /* Shadows and effects */
+    --shadow-gold: 0 10px 40px -10px hsl(var(--gold-500) / 0.3);
+    --shadow-elevated: 0 20px 50px -12px hsl(var(--gold-600) / 0.25);
+    --glow-gold: 0 0 30px hsl(var(--gold-400) / 0.4);
+
+    --sidebar-background: 48 100% 97.1%;
+    --sidebar-foreground: 43 91.8% 20.0%;
+    --sidebar-primary: 43 70.4% 52.2%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 48 100% 91.6%;
+    --sidebar-accent-foreground: 43 91.8% 33.1%;
+    --sidebar-border: 48 100% 85%;
+    --sidebar-ring: 43 70.4% 52.2%;
+  }
+
+  .dark {
+    --background: 43 91.8% 8%;
+    --foreground: 48 100% 97.1%;
+
+    --card: 43 91.8% 12%;
+    --card-foreground: 48 100% 97.1%;
+
+    --popover: 43 91.8% 12%;
+    --popover-foreground: 48 100% 97.1%;
+
+    --primary: 43 70.4% 52.2%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 43 70% 25%;
+    --secondary-foreground: 48 100% 97.1%;
+
+    --muted: 43 70% 20%;
+    --muted-foreground: 48 50% 70%;
+
+    --accent: 24 100% 60.0%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 43 70% 25%;
+    --input: 43 70% 25%;
+    --ring: 43 70.4% 52.2%;
+
+    --sidebar-background: 43 91.8% 10%;
+    --sidebar-foreground: 48 100% 97.1%;
+    --sidebar-primary: 43 70.4% 52.2%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 43 70% 20%;
+    --sidebar-accent-foreground: 48 100% 97.1%;
+    --sidebar-border: 43 70% 25%;
+    --sidebar-ring: 43 70.4% 52.2%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold-500)), hsl(var(--gold-600)));
+  }
+
+  .gradient-hero {
+    background: linear-gradient(135deg, hsl(var(--gold-400)) 0%, hsl(var(--saffron-500)) 50%, hsl(var(--gold-600)) 100%);
+  }
+
+  .gradient-cream {
+    background: linear-gradient(180deg, hsl(var(--cream-50)), hsl(var(--cream-100)));
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--gold-500)), hsl(var(--gold-700)));
+  }
+
+  .btn-hero {
+    @apply relative overflow-hidden transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--gold-500)), hsl(var(--gold-600)));
+    box-shadow: 0 10px 40px -10px hsl(var(--gold-500) / 0.4);
+  }
+
+  .btn-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 50px -12px hsl(var(--gold-600) / 0.5);
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl border border-border;
+    box-shadow: 0 4px 20px -4px hsl(var(--gold-500) / 0.1);
+  }
+
+  .card-elevated:hover {
+    box-shadow: 0 12px 40px -8px hsl(var(--gold-500) / 0.2);
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px hsl(var(--gold-400) / 0.3);
+    }
+    to {
+      box-shadow: 0 0 40px hsl(var(--gold-400) / 0.6);
+    }
+  }
+}
